@@ -1107,6 +1107,7 @@
                 </div>
                 
                 <div class="filter-buttons">
+                    <button class="filter-btn" data-year="2027">2027</button>
 					<button class="filter-btn" data-year="2026">2026</button>
                     <button class="filter-btn" data-year="2025">2025</button>
                     <button class="filter-btn" data-year="2024">2024</button>
@@ -1368,26 +1369,40 @@
         function initializeNewsData() {
             // 原始新闻数据 - 从原始HTML中提取的所有新闻，按时间倒序排列
             const rawNews = [
+                {date: "2026-12", content: "Three papers were accepted at the <strong>AAAI Conference on Artificial Intelligence (AAAI 2027)</strong>."},
+                {date: "2026-12", content: "<strong>ACM Computing Surveys</strong> accepted our paper <em>A Systematic Survey for Audio Data Augmentation</em>."},
+                {date: "2026-11", content: "<strong>Nature Communications</strong> accepted our paper <em>Neuro-inspired cascaded memory coordination enables continual generalization</em>."},
+                {date: "2026-11", content: "<strong>Artificial Intelligence Review</strong> accepted our survey <em>From Objectives to Applications: Aligning Architectural Biases in Audio Self-Supervised Learning</em>."},
+                {date: "2026-11", content: "Four papers appeared in the <strong>ACM Multimedia 2026</strong> proceedings: <a href='https://doi.org/10.1145/3767308.3838604'>MER 2026: From Discriminative Emotion Recognition to Generative Emotion Understanding</a>, <a href='https://doi.org/10.1145/3767308.3837705'>SFD-Fuse</a> on deepfake detection, <a href='https://doi.org/10.1145/3767308.3835910'>X-VC</a> on streaming voice conversion, and <a href='https://doi.org/10.1145/3767308.3837720'>LDM-AF</a> on multimodal engagement estimation."},
+                {date: "2026-11", content: "Our <a href='https://doi.org/10.1109/tnnls.2026.3700493'>survey on human-centric voice–face multimodal learning</a> appeared in the November issue of <strong>IEEE Transactions on Neural Networks and Learning Systems (TNNLS)</strong>."},
+                {date: "2026-10", content: "<strong>npj Acoustics</strong> accepted <strong>UACIL</strong>, our dataset paper on class-incremental learning for underwater acoustic target recognition."},
+                {date: "2026-10", content: "Our survey <a href='https://doi.org/10.1109/tnnls.2026.3740111'>Audio-Language Models for Audio-Centric Tasks: A Systematic Survey</a> appeared online in <strong>IEEE Transactions on Neural Networks and Learning Systems (TNNLS)</strong>."},
+                {date: "2026-09", content: "Five papers appeared in <strong>Interspeech 2026</strong>, covering <a href='https://doi.org/10.21437/interspeech.2026-1173'>few-shot audio classification</a>, <a href='https://doi.org/10.21437/interspeech.2026-2614'>continual category discovery for acoustic signals</a>, <a href='https://doi.org/10.21437/interspeech.2026-2646'>ultrasound-based silent speech recognition</a>, <a href='https://doi.org/10.21437/interspeech.2026-1719'>temporal-spectral active learning</a>, and <a href='https://doi.org/10.21437/interspeech.2026-1055'>spoken language understanding in automotive cabins (MAC-SLU)</a>."},
                 {date: "2026-08", content: "Elected as a new member of the <strong>IEEE Speech and Language Processing Technical Committee (SLTC)</strong> for the <strong>2027–2029 term</strong>."},
                 {date: "2026-07", content: "Our paper <strong>Scaffold-Conditioned Preference Triplets for Controllable Molecular Optimization with Large Language Models</strong> is accepted by <strong>Transactions on Machine Learning Research (TMLR)</strong>."},
                 {date: "2026-07", content: "Three papers are accepted by <strong>ACM International Conference on Multimedia (ACM MM 2026)</strong>."},
-                {date: "2026-07", content: "Our paper <strong>Audio Active Learning with Noisy Labels</strong> is accepted by <strong>IEEE/ACM Transactions on Audio, Speech, and Language Processing (TASLP)</strong>."},
+                {date: "2026-07", content: "Our paper <a href='https://doi.org/10.1109/taslpro.2026.3717236'>Audio Active Learning with Noisy Labels</a> was accepted by <strong>IEEE Transactions on Audio, Speech, and Language Processing (TASLP)</strong>."},
                 {date: "2026-07", content: "Selected as a <strong>Young Editor</strong> of <strong>SPJ Cyborg and Bionic Systems</strong>."},
                 {date: "2026-07", content: "Ranked as <strong>2nd</strong> place (runner-up) in the <strong>ACM MM MultiMediate 2026 Challenge</strong>."},
                 {date: "2026-06", content: "Ranked as <strong>2nd</strong> place in <strong>ACM MM TRIDENT: Tri-modal Deepfake Perception, Detection, and Hallucination Grand Challenge</strong>."},
                 {date: "2026-06", content: "Ranked as <strong>3rd</strong> place in <strong>ACM MM AAAD Challenge 2026: Adversarial Attacks on Deepfake Detection: Generated Media in Real-World Scenarios</strong>."},
-				{date: "2026-06", content: "One paper is accepted by <strong>IEEE Transactions on Information Forensics and Security (TIFS)</strong>."},
+                {date: "2026-06", content: "Our <a href='https://doi.org/10.1145/3805622.3810739'>paper on quantum state inspired incremental learning for multimodal deepfake detection</a> appeared in the <strong>ACM International Conference on Multimedia Retrieval (ICMR 2026)</strong> proceedings."},
+				{date: "2026-06", content: "Our paper on <a href='https://doi.org/10.1109/tifs.2026.3707760'>adaptive affinity memorization for continual deepfake detection</a> was accepted by <strong>IEEE Transactions on Information Forensics and Security (TIFS)</strong>."},
 				{date: "2026-06", content: "Five papers are accepted by <strong>InterSpeech</strong>."},
 				{date: "2026-06", content: "One paper is accepted by <strong>IEEE Transactions on Neural Networks and Learning Systems (TNNLS)</strong>."},
-				{date: "2026-05", content: "One paper is accepted by <strong>International Conference on Machine Learning (ICML)</strong>."},
-				{date: "2026-04", content: "One paper is accepted by <strong>IEEE Transactions on Audio, Speech and Language Processing (TASLP)</strong>."},
+				{date: "2026-05", content: "Our paper <em>Reliable Confidence Alignment for Generalized Category Discovery</em> was accepted at the <strong>International Conference on Machine Learning (ICML 2026)</strong>."},
+                {date: "2026-04", content: "Our <a href='https://doi.org/10.1016/j.ipm.2025.104548'>paper on uncertainty-penalized reinforcement learning from human feedback</a> appeared in the April issue of <strong>Information Processing &amp; Management</strong>."},
+				{date: "2026-04", content: "Our paper <a href='https://doi.org/10.1109/taslpro.2026.3685874'>Unifying Variables in Neural Scaling for General Audio Representations via Embedding Effective Rank</a> was accepted by <strong>IEEE Transactions on Audio, Speech, and Language Processing (TASLP)</strong>."},
 				{date: "2026-04", content: "Special Issue on <strong>Acoustical Intelligence in the Wild</strong> is now open for submissions at <strong>Computer Speech and Language</strong>."},
-				{date: "2026-02", content: "Three paper are accepted by <strong>IEEE International Conference on Computer Vision and Pattern Recognition (CVPR)</strong>."},
-				{date: "2026-01", content: "Two papers are accepted by <strong>IEEE International Conference on Acoustics, Speech, and Signal Processing (ICASSP)</strong>."},
-				{date: "2026-01", content: "One paper is accepted by <strong>Neural Network</strong>."},
+                {date: "2026-03", content: "<a href='https://doi.org/10.1609/aaai.v40i34.40129'>Perturbing to Preserve: Defending Fragile Knowledge in Online Continual Learning</a> appeared in the <strong>AAAI 2026</strong> proceedings."},
+				{date: "2026-02", content: "Three papers were accepted at <strong>CVPR 2026</strong>, on continual generalized category discovery, evaluation of continual visual question answering, and out-of-distribution detectors for class-incremental learning."},
+				{date: "2026-01", content: "Two papers were accepted at <strong>ICASSP 2026</strong>, on <a href='https://doi.org/10.1109/icassp55912.2026.11460550'>class-incremental semantic segmentation</a> and <a href='https://doi.org/10.1109/icassp55912.2026.11464249'>continual audio-visual sound separation</a>."},
+				{date: "2026-01", content: "Our paper <a href='https://doi.org/10.1016/j.neunet.2026.108614'>MCDNet</a> on 3D tubular structure segmentation was accepted by <strong>Neural Networks</strong>."},
 				{date: "2026-01", content: "Join as <strong>Editorial Board</strong> of <strong>Scientific Reports</strong>."},
-				{date: "2026-01", content: "One paper is accepted by <strong>Advanced Science</strong>."},
-				{date: "2026-01", content: "One paper is accepted by <strong>IEEE Transactions on Instrumentation & Measurement</strong>."},
+				{date: "2026-01", content: "Our <a href='https://doi.org/10.1002/advs.202521502'>review of atomic defects in layered transition metal dichalcogenides for energy storage</a> appeared in <strong>Advanced Science</strong>."},
+				{date: "2026-01", content: "Our <a href='https://doi.org/10.1109/tim.2026.3659549'>paper on ultrasound tongue imaging plane stability and calibration</a> was accepted by <strong>IEEE Transactions on Instrumentation and Measurement</strong>."},
+                {date: "2026", content: "<a href='https://doi.org/10.1109/tkde.2026.3749035'>A Dual-Memory Consolidation Framework for Data-Efficient Active Learning</a> appeared in <strong>IEEE Transactions on Knowledge and Data Engineering (TKDE)</strong>."},
+                {date: "2026", content: "<em>Spectral-Regulated Dual-Domain Analytic Learning for Time-Series Class-Incremental Learning</em> (<strong>ACM Transactions on Knowledge Discovery from Data, TKDD</strong>)."},
 				{date: "2025-12", content: "Appointed as an inaugural <strong>Young Editorial Board Member</strong> of <strong>Machine Intelligence Research (MIR)</strong>."},
 				{date: "2025-11", content: "One paper is accepted by <strong>AAAI Conference on Artificial Intelligence (oral)</strong>."},
                 {date: "2025-11", content: "One paper is accepted by <strong>IEEE Transactions on Circuits and Systems for Video Technology</strong>."},
@@ -1558,6 +1573,36 @@
         function initializePublicationsData() {
             // 出版物数据 - 包含Preprint、2026、2025、2024、2023、2022、2021、2020、2019及更早,BOOKS
             allPublicationsData = [
+                {
+                    year: "2027",
+                    authors: "Yi Su, Sunying Du, Zijian Gao, Hui Geng, Qisheng Xu, Cheng Yang, Yong Dou, <u>Kele Xu*</u>",
+                    title: "Balancing Generalizability and Adaptivity in CLAP-based Fully Few-shot Class-incremental Audio Classification",
+                    venue: "AAAI Conference on Artificial Intelligence (AAAI 2027)",
+                    links: [
+                        {text: "OpenReview", url: "https://openreview.net/forum?id=b6LD9KQCPo"},
+                        {text: "PDF", url: "https://openreview.net/pdf?id=b6LD9KQCPo"}
+                    ]
+                },
+                {
+                    year: "2027",
+                    authors: "Yijing Sun, Wanrong Ma, Bo Liu, Kanglei Zhou, Liyuan Wang*, <u>Kele Xu*</u>",
+                    title: "Question-Guided Audio-Visual Reasoning and Calibration for Continual Audio-Visual Question Answering",
+                    venue: "AAAI Conference on Artificial Intelligence (AAAI 2027)",
+                    links: [
+                        {text: "OpenReview", url: "https://openreview.net/forum?id=TYEVkLEj0y"},
+                        {text: "PDF", url: "https://openreview.net/pdf?id=TYEVkLEj0y"}
+                    ]
+                },
+                {
+                    year: "2027",
+                    authors: "Binli Luo, Jintang Li, <u>Kele Xu</u>, Ning Gui, Xianhan Tan",
+                    title: "Falsifiable Saturation: A Framework for Forecastability Assessment under Finite Data",
+                    venue: "AAAI Conference on Artificial Intelligence (AAAI 2027)",
+                    links: [
+                        {text: "OpenReview", url: "https://openreview.net/forum?id=wZfM9CyUuA"},
+                        {text: "PDF", url: "https://openreview.net/pdf?id=wZfM9CyUuA"}
+                    ]
+                },
 
 				// Book 部分
 				  {
@@ -1592,6 +1637,13 @@
 							}
 						]
 					},
+                {
+                    year: "2026",
+                    authors: "Zheng Lian, Xiaojiang Peng, <u>Kele Xu</u>, Ziyu Jia, Xinyi Che, Kuofei Fang, Zebang Cheng, Fei Ma, Laizhong Cui, Yazhou Zhang, Xin Liu, Liang Yang, Jia Li, Fan Zhang, Liumeng Xue, Erik Cambria, Guoying Zhao, Björn W. Schuller, Jianhua Tao",
+                    title: "MER 2026: From Discriminative Emotion Recognition to Generative Emotion Understanding",
+                    venue: "Proceedings of the 34th ACM International Conference on Multimedia (ACM MM 2026)",
+                    links: [{text: "Paper", url: "https://doi.org/10.1145/3767308.3838604"}]
+                },
 					{
 						"year": "2026",
 						"authors": "Yanjie Sun, Wuyang Chen, Siwen Guo, <u>Kele Xu*</u>, Junhua Liu, Yong Dou",
@@ -1945,7 +1997,7 @@
 				},
 				{
 						"year": "2026",
-						"authors": "Hongyu Wen, Yi Su, Yudong Yang, Siwen Guo, Qisheng Xu, </u>Kele Xu∗</u>",
+						"authors": "Hongyu Wen, Yi Su, Yudong Yang, Siwen Guo, Qisheng Xu, <u>Kele Xu*</u>",
 						"title": "Towards Robust Ultrasound-based Silent Speech Recognition Learning Physics-Aware and Context-Rich Representations",
 						"venue": "InterSpeech",
 						"links": []
@@ -3278,7 +3330,7 @@
             });
             
             // 定义显示顺序：Preprint, 2025, 2024, 2023, 2022, 2021, 2020, 2019, before
-            const yearOrder = ['preprint', 'monograph', '2026', '2025','2024', '2023', '2022', '2021', '2020', '2019', 'before'];
+            const yearOrder = ['preprint', 'monograph', '2027', '2026', '2025','2024', '2023', '2022', '2021', '2020', '2019', 'before'];
             
             // 显示按年份分组的出版物
             yearOrder.forEach(year => {
