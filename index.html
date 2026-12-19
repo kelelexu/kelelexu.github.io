@@ -1356,6 +1356,7 @@
         function initializeNewsData() {
             // 原始新闻数据 - 从原始HTML中提取的所有新闻，按时间倒序排列
             const rawNews = [
+                {date: "2026-12", content: "One paper was accepted by the <strong>International Conference on Learning Representations (ICLR 2027)</strong>."},
                 {date: "2026-12", content: "My co-editors and I invite submissions to Open-World Continual Visual Intelligence, a special issue of <em>Visual Intelligence</em>. Submissions close on 30 June 2027."},
                 {date: "2026-12", content: "Three papers were accepted by the <strong>AAAI Conference on Artificial Intelligence (AAAI 2027)</strong>."},
                 {date: "2026-12", content: "One paper was accepted by <strong>ACM Computing Surveys</strong>."},
@@ -1557,6 +1558,17 @@
         // ===== 出版物数据处理 =====
         function initializePublicationsData() {
             allPublicationsData = [
+                {
+                    year: "2027",
+                    authors: "Yi Su, Hui Geng, Siwnen Guo, Hongyu Wen, Zhongyuan Zhu, Liangru Xiong, Hongxu Lan, Ziyou Wang, Yuxuan Liu, Qisheng Xu, Peiqi He, Yutao Dou, Hengzhu Liu, Xie Chen, Changjian Wang, <u>Kele Xu</u>",
+                    title: "Making Audio Matter: MMALR for Benchmarking Audio Listening, Understanding, and Reasoning with Counter-Prior Construction",
+                    venue: "International Conference on Learning Representations",
+                    venueShortName: "ICLR 2027",
+                    links: [
+                        {text: "OpenReview", url: "https://openreview.net/forum?id=7mVeTd3Nlf"},
+                        {text: "PDF", url: "https://openreview.net/pdf?id=7mVeTd3Nlf"}
+                    ]
+                },
                 {
                     year: "2027",
                     authors: "Yi Su, Sunying Du, Zijian Gao, Hui Geng, Qisheng Xu, Cheng Yang, Yong Dou, <u>Kele Xu*</u>",
