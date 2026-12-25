@@ -1103,9 +1103,7 @@
                     <button class="filter-btn" data-year="2024">2024</button>
                     <button class="filter-btn" data-year="2023">2023</button>
                     <button class="filter-btn" data-year="2022">2022</button>
-                    <button class="filter-btn" data-year="2021">2021</button>
-                    <button class="filter-btn" data-year="2020">2020</button>
-                    <button class="filter-btn" data-year="2019">2019</button>
+                    <button class="filter-btn" data-year="2021-and-earlier">2021 and Earlier</button>
                     <button class="filter-btn active" data-year="all">All Years</button>
                 </div>
 
@@ -2882,13 +2880,6 @@
                 // 2021 年
                 {
                     "year": "2021",
-                    "authors": "<u>Kele Xu</u>, Tamas Gábor Csapó, Ming Feng",
-                    "title": "Convolutional Neural Network-Based Age Estimation Using B-Mode Ultrasound Tongue Image",
-                    "venue": "The Journal of the Acoustical Society of America",
-                    "links": []
-                },
-                {
-                    "year": "2021",
                     "authors": "Ruchika Verma, Neeraj Kumar, …, <u>Kele Xu</u>, et al.",
                     "title": "MoNuSAC2020: A Multi-organ Nuclei Segmentation and Classification Challenge",
                     "venue": "IEEE Transactions on Medical Imaging",
@@ -3055,13 +3046,6 @@
                 },
                 {
                     "year": "2019",
-                    "authors": "<u>Kele Xu</u>, Yin Yang, Aurore Jaumard-Hakoun, Clémence Leboullenger, Gérard Dreyfus, Pierre Roussel, Maureen Stone, Bruce Denby",
-                    "title": "Development of A 3D Tongue Motion Visualization Platform Based on ultrasound tongue image sequences",
-                    "venue": "International Congress of Phonetic Sciences",
-                    "links": []
-                },
-                {
-                    "year": "2019",
                     "authors": "<u>Kele Xu</u>, Yin Yang, Aurore Jaumard-Hakoun, Martine Adda-Decker, Angélique Amelot, SK Al Kork, Lise Crevier-Buchman, P Chawah, Gérard Dreyfus, Thibaut Fux, Claire Pillot-Loiseau, Pierre Roussel, Maureen Stone, Bruce Denby",
                     "title": "3D tongue motion visualization based on ultrasound image sequences",
                     "venue": "Conference of the International Speech Communication Association",
@@ -3125,6 +3109,10 @@
         }
 
         // ===== 出版物加载函数 =====
+        function getPublicationGroup(year) {
+            return Number(year) <= 2021 ? '2021-and-earlier' : year;
+        }
+
         function loadPublications(filteredData = null) {
             const publicationsContainer = document.getElementById('publications-container');
             publicationsContainer.innerHTML = '';
@@ -3139,10 +3127,11 @@
             // 按年份分组，并按特定顺序排列
             const publicationsByYear = {};
             dataToShow.forEach(pub => {
-                if (!publicationsByYear[pub.year]) {
-                    publicationsByYear[pub.year] = [];
+                const group = getPublicationGroup(pub.year);
+                if (!publicationsByYear[group]) {
+                    publicationsByYear[group] = [];
                 }
-                publicationsByYear[pub.year].push(pub);
+                publicationsByYear[group].push(pub);
             });
 
             const groupButtons = document.querySelectorAll('#publications .filter-btn:not([data-year="all"])');
@@ -3181,6 +3170,7 @@
             switch(year) {
                 case 'preprint': return 'Under-revision/review & Preprint ';
                 case 'monograph': return 'Monograph';
+                case '2021-and-earlier': return '2021 and Earlier';
                 default: return year;
             }
         }
@@ -3284,19 +3274,9 @@
                         return;
                     }
 
-                    let filteredPublications;
-                    if (year === 'before') {
-                        filteredPublications = allPublicationsData.filter(pub =>
-                            pub.year === "before"
-                        );
-                    } else if (year === 'preprint') {
-                        filteredPublications = allPublicationsData.filter(pub =>
-                            pub.year === "preprint"
-                        );
-                    } else {
-                        filteredPublications = allPublicationsData.filter(pub => pub.year === year);
-                    }
-
+                    const filteredPublications = allPublicationsData.filter(pub =>
+                        getPublicationGroup(pub.year) === year
+                    );
                     loadPublications(filteredPublications);
                 });
             });
